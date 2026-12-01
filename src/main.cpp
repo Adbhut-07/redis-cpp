@@ -7,6 +7,7 @@
 #include <sys/socket.h>
 #include <arpa/inet.h>
 #include <netdb.h>
+#include <thread>
 
 int main(int argc, char **argv) {
   // Flush after every std::cout / std::cerr
@@ -62,6 +63,8 @@ int main(int argc, char **argv) {
       }
       const char *response = "+PONG\r\n";
       send(client_fd, response, strlen(response), 0);
+      
+      std::thread(handle_client, client_fd).detach();
   }
 
   close(client_fd);
